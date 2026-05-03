@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}花语百科{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='22' fill='%234d7c0f'/%3E%3Ccircle cx='50' cy='24' r='10' fill='%234d7c0f'/%3E%3Ccircle cx='30' cy='38' r='10' fill='%234d7c0f'/%3E%3Ccircle cx='70' cy='38' r='10' fill='%234d7c0f'/%3E%3Ccircle cx='30' cy='62' r='10' fill='%234d7c0f'/%3E%3Ccircle cx='70' cy='62' r='10' fill='%234d7c0f'/%3E%3Ccircle cx='50' cy='76' r='10' fill='%234d7c0f'/%3E%3C/svg%3E">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="/" class="nav-logo"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="花语百科" class="logo-img"></a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">首页</a>
+                <a href="/gallery" class="nav-link">画廊</a>
+                {% if current_user %}
+                <a href="/flower/new" class="nav-link">编辑</a>
+                <a href="/upload" class="nav-link">上传</a>
+                {% else %}
+                <a href="/upload" class="nav-link">上传</a>
+                {% endif %}
+                {% if current_user %}
+                <a href="/profile" class="nav-link">{{ current_user.username }}</a>
+                <a href="/logout" class="nav-link">退出</a>
+                {% else %}
+                <a href="/login" class="nav-link">登录</a>
+                <a href="/register" class="nav-link">注册</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+        <p>花语百科 — 探索世界的每一朵花</p>
+        <p class="footer-sub">花卉数据来源于网络</p>
+    </footer>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

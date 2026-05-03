@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{% if flower %}编辑{% else %}添加{% endif %}花卉 — 花语百科{% endblock %}
+
+{% block content %}
+<div class="upload-page">
+    <h1>{% if flower %}编辑「{{ flower.name }}」{% else %}添加花卉百科{% endif %}</h1>
+
+    <form class="form-card" method="POST" enctype="multipart/form-data">
+        {% if error %}
+        <div class="form-error">{{ error }}</div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="name">花名 *</label>
+            <input type="text" id="name" name="name" value="{{ flower.name if flower else '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="name_en">英文名</label>
+            <input type="text" id="name_en" name="name_en" value="{{ flower.name_en if flower else '' }}" placeholder="如 Rose">
+        </div>
+
+        <div class="form-group">
+            <label for="scientific_name">学名</label>
+            <input type="text" id="scientific_name" name="scientific_name" value="{{ flower.scientific_name if flower else '' }}" placeholder="如 Rosa">
+        </div>
+
+        <div class="form-group">
+            <label for="family">科属</label>
+            <input type="text" id="family" name="family" value="{{ flower.family if flower else '' }}" placeholder="如 Rosaceae（蔷薇科）">
+        </div>
+
+        <div class="form-group">
+            <label for="origin">原产地</label>
+            <input type="text" id="origin" name="origin" value="{{ flower.origin if flower else '' }}" placeholder="如 亚洲、欧洲">
+        </div>
+
+        <div class="form-group">
+            <label for="blooming_season">花期</label>
+            <input type="text" id="blooming_season" name="blooming_season" value="{{ flower.blooming_season if flower else '' }}" placeholder="如 春季至夏季">
+        </div>
+
+        <div class="form-group">
+            <label>花卉图片</label>
+            {% if flower and flower.image_url %}
+            <img src="{{ flower.image_url }}" alt="{{ flower.name }}" style="width:100%;max-height:200px;object-fit:cover;border-radius:8px;margin-bottom:0.5rem"
+                onerror="this.style.display='none'">
+            {% endif %}
+            <input type="file" name="image_file" accept="image/*" style="padding:0.5rem 0">
+            <p style="font-size:0.75rem;color:var(--color-text-light);margin-top:0.25rem">或填写图片链接</p>
+            <input type="url" id="image_url" name="image_url" value="{{ flower.image_url if flower else '' }}" placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+            <label for="wikipedia_url">参考链接</label>
+            <input type="url" id="wikipedia_url" name="wikipedia_url" value="{{ flower.wikipedia_url if flower else '' }}" placeholder="百科链接">
+        </div>
+
+        <div class="form-group">
+            <label for="flower_language">花语</label>
+            <input type="text" id="flower_language" name="flower_language" value="{{ flower.flower_language if flower else '' }}" placeholder="如 爱情、纯洁、美丽">
+        </div>
+
+        <div class="form-group">
+            <label for="description">介绍描述</label>
+            <textarea id="description" name="description" rows="8" placeholder="花卉的详细描述...">{{ flower.description if flower else '' }}</textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">
+            {% if flower %}保存修改{% else %}添加花卉{% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ flower.name }} — 花语百科{% endblock %}
+
+{% block content %}
+<a href="/" class="back-link">← 返回搜索</a>
+{% if current_user %}
+<a href="/flower/{{ flower.id }}/edit" class="back-link" style="margin-left:1rem;color:var(--color-primary)">✎ 编辑百科</a>
+{% endif %}
+
+<div class="flower-detail">
+    <div>
+        {% if flower.image_url %}
+        <img
+            class="flower-detail-img"
+            src="{{ flower.image_url }}"
+            alt="{{ flower.name }}"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+        >
+        {% endif %}
+        <div
+            class="flower-card-img-placeholder"
+            style="{% if flower.image_url %}display:none{% else %}display:flex{% endif %};border-radius:16px"
+        ></div>
+    </div>
+
+    <div class="flower-detail-info">
+        <h1>{{ flower.name }}</h1>
+        <p class="sci-name">{{ flower.name_en }} · {{ flower.scientific_name }}</p>
+
+        {% if flower.flower_language %}
+        <div class="flower-language">{{ flower.flower_language }}</div>
+        {% endif %}
+
+        <dl class="flower-meta">
+            {% if flower.family %}
+            <dt>科属</dt>
+            <dd>{{ flower.family }}</dd>
+            {% endif %}
+            {% if flower.origin %}
+            <dt>原产地</dt>
+            <dd>{{ flower.origin }}</dd>
+            {% endif %}
+            {% if flower.blooming_season %}
+            <dt>花期</dt>
+            <dd>{{ flower.blooming_season }}</dd>
+            {% endif %}
+        </dl>
+
+        {% if flower.description %}
+        <div class="flower-description">{{ flower.description }}</div>
+        {% endif %}
+
+        {% if flower.wikipedia_url %}
+        <a href="{{ flower.wikipedia_url }}" target="_blank" rel="noopener" class="wiki-link">
+            来源
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M7 17L17 7"></path>
+                <path d="M7 7h10v10"></path>
+            </svg>
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+{% if uploads %}
+<div class="uploads-row">
+    <h3>花友分享 ({{ uploads|length }})</h3>
+    <div class="uploads-scroll">
+        {% for u in uploads %}
+        <div class="upload-card-sm">
+            {% if u.file_type == "image" %}
+            <img src="/uploads/thumbnails/{{ u.filename }}" alt="{{ u.flower_name }}" loading="lazy">
+            {% else %}
+            <video src="/uploads/videos/{{ u.filename }}" preload="metadata"></video>
+            {% endif %}
+            <div class="info">
+                {% if u.location %}📍 {{ u.location }}{% endif %}
+                {% if u.captured_at %} · {{ u.captured_at }}{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

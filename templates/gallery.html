@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}画廊 — 花语百科{% endblock %}
+
+{% block content %}
+<div class="gallery-header">
+    <h1>花友画廊</h1>
+    <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="">全部</button>
+        <button class="filter-btn" data-filter="image">照片</button>
+        <button class="filter-btn" data-filter="video">视频</button>
+    </div>
+</div>
+
+<div class="gallery-grid" data-gallery-grid></div>
+
+<button class="load-more" data-load-more style="display:none">加载更多</button>
+{% endblock %}

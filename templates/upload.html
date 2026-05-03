@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}上传花卉 — 花语百科{% endblock %}
+
+{% block content %}
+<div class="upload-page">
+    <h1>分享你的花卉</h1>
+
+    <form class="form-card" data-upload-form enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="flower_name">花名 *</label>
+            <input
+                type="text"
+                id="flower_name"
+                name="flower_name"
+                placeholder="如 Rose、樱花..."
+                required
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="form-group">
+            <label>照片 / 视频 *</label>
+            <div class="drop-zone" data-drop-zone>
+                <div class="drop-zone-icon">📷</div>
+                <p class="drop-zone-text">点击选择或拖拽文件到这里</p>
+                <p style="font-size:0.8rem;color:var(--color-text-light);margin-top:0.25rem">
+                    支持 JPG, PNG, WebP, MP4, MOV 等格式
+                </p>
+                <input
+                    type="file"
+                    name="file"
+                    class="drop-zone-input"
+                    data-file-input
+                    accept="image/*,video/*"
+                    required
+                >
+            </div>
+            <div class="preview-area" data-preview></div>
+        </div>
+
+        <div class="form-group">
+            <label for="captured_at">拍摄日期</label>
+            <input
+                type="text"
+                id="captured_at"
+                name="captured_at"
+                placeholder="如 2026年3月 或 2026-03-15"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="location">拍摄地点</label>
+            <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="如 北京植物园、杭州西湖..."
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="notes">想说的话</label>
+            <textarea
+                id="notes"
+                name="notes"
+                placeholder="记录下你与这朵花的故事..."
+            ></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">分享花卉</button>
+    </form>
+</div>
+{% endblock %}

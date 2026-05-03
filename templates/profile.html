@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ user.username }} 的个人主页 — 花语百科{% endblock %}
+
+{% block content %}
+<div class="profile-header">
+    <div class="profile-avatar">{{ user.username[0] | upper }}</div>
+    <div class="profile-info">
+        <h1>{{ user.username }}</h1>
+        <p class="profile-email">{{ user.email }}</p>
+        <p class="profile-meta">加入于 {{ user.created_at[:10] }} · 共上传 {{ total }} 个作品</p>
+    </div>
+</div>
+
+<div class="profile-section">
+    <h2 class="section-title">我的上传</h2>
+    {% if uploads %}
+    <div class="flower-grid">
+        {% for u in uploads %}
+        <div class="gallery-card" data-lightbox='{{ u | tojson | replace("'", "&#39;") | safe }}'>
+            {% if u.file_type == "image" %}
+            <img
+                class="gallery-card-media"
+                src="/uploads/thumbnails/{{ u.filename }}"
+                alt="{{ u.flower_name }}"
+                loading="lazy"
+                onerror="this.src='/uploads/images/{{ u.filename }}'"
+            >
+            {% else %}
+            <div class="gallery-card-media" style="background:#1c1917;display:flex;align-items:center;justify-content:center;">
+                <video src="/uploads/videos/{{ u.filename }}" style="width:100%;height:100%;object-fit:cover;" preload="metadata"></video>
+                <div class="play-icon">▶</div>
+            </div>
+            {% endif %}
+            <div class="gallery-card-body">
+                <div class="gallery-card-name">{{ u.flower_name }}</div>
+                <div class="gallery-card-meta">
+                    {% if u.location %}📍 {{ u.location }}{% endif %}
+                    {% if u.captured_at %} · 📅 {{ u.captured_at }}{% endif %}
+                </div>
+                {% if u.notes %}<div class="gallery-card-notes">{{ u.notes }}</div>{% endif %}
+                <div class="stats-bar">
+                    <span class="stat-item">❤️ {{ u.likes_count }}</span>
+                    <span class="stat-item">👁 {{ u.views_count }}</span>
+                    <span class="stat-item">💬 <span class="comment-count" data-upload="{{ u.id }}">0</span></span>
+                </div>
+                <button
+                    class="delete-upload-btn"
+                    data-delete-upload="{{ u.id }}"
+                    onclick="event.stopPropagation();deleteMyUpload({{ u.id }})"
+                    title="删除"
+                >删除</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-state-icon"></div>
+        <p>还没有上传作品</p>
+        <a href="/upload" class="btn-primary" style="display:inline-block;width:auto;margin-top:1rem;padding:0.6rem 2rem;">分享你的第一朵花</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+// Bind lightbox to profile cards
+document.querySelectorAll('[data-lightbox]').forEach(function(card) {
+    card.addEventListener('click', function() {
+        var data = JSON.parse(this.dataset.lightbox);
+        openLightbox(data);
+    });
+});
+
+// Load comment counts
+document.querySelectorAll('.comment-count').forEach(function(el) {
+    var uploadId = el.dataset.upload;
+    fetch('/api/uploads/' + uploadId + '/comments')
+        .then(function(r) { return r.json(); })
+        .then(function(data) { el.textContent = data.comments.length; })
+        .catch(function() {});
+});
+</script>
+{% endblock %}

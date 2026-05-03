@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}花语百科 — 发现世界的每一朵花{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1 class="hero-title">Discover Flowers</h1>
+    <p class="hero-subtitle">探索世界花卉的美丽与知识</p>
+
+    <div class="search-wrapper">
+        <input
+            type="text"
+            class="search-input"
+            placeholder="输入花名，如 Rose、荷花、Tulip..."
+            data-search-input
+            autocomplete="off"
+        >
+        <button class="search-btn" data-search-btn aria-label="搜索">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </button>
+    </div>
+
+    <div class="quick-chips">
+        <button class="chip" data-chip="Rose">Rose</button>
+        <button class="chip" data-chip="Sunflower">Sunflower</button>
+        <button class="chip" data-chip="Tulip">Tulip</button>
+        <button class="chip" data-chip="Orchid">Orchid</button>
+        <button class="chip" data-chip="Lotus">Lotus</button>
+        <button class="chip" data-chip="Lavender">Lavender</button>
+    </div>
+</section>
+
+<div data-search-results></div>
+
+<section data-featured>
+    <div class="flower-grid">
+        {% for flower in flowers %}
+        <a href="/flower/{{ flower.id }}" class="flower-card">
+            {% if flower.image_url %}
+            <img
+                class="flower-card-img"
+                src="{{ flower.image_url }}"
+                alt="{{ flower.name }}"
+                loading="lazy"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+            >
+            {% endif %}
+            <div
+                class="flower-card-img-placeholder"
+                style="{% if flower.image_url %}display:none{% endif %}"
+            ></div>
+            <div class="flower-card-body">
+                <div class="flower-card-name">{{ flower.name }}</div>
+                <div class="flower-card-sci">{{ flower.name_en }}</div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    {% if total_pages > 1 %}
+    <div class="pagination">
+        {% if page > 1 %}
+        <a href="/?page={{ page - 1 }}" class="page-btn">← 上一页</a>
+        {% endif %}
+
+        {% for p in range(1, total_pages + 1) %}
+            {% if p == page %}
+            <span class="page-btn active">{{ p }}</span>
+            {% elif p <= 3 or p > total_pages - 3 or (p >= page - 1 and p <= page + 1) %}
+            <a href="/?page={{ p }}" class="page-btn">{{ p }}</a>
+            {% elif p == 4 or p == total_pages - 3 %}
+            <span class="page-btn">…</span>
+            {% endif %}
+        {% endfor %}
+
+        {% if page < total_pages %}
+        <a href="/?page={{ page + 1 }}" class="page-btn">下一页 →</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if current_user %}
+    <div style="text-align:center;margin-top:1.5rem;">
+        <a href="/flower/new" class="btn-primary" style="display:inline-block;width:auto;padding:0.6rem 2rem;">✎ 添加花卉</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
